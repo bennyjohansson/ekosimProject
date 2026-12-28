@@ -14,6 +14,7 @@
 // #include "init_company.h"
 #include "functions.h"
 #include "SQLfunctions.h"
+#include "idle.h"
 
 using namespace std;
 
@@ -82,6 +83,7 @@ int main()
 
 		for (int j = 1; j < simulation_cycles; j++)
 		{
+			waitWhileIdle();
 
 			// Debuggng setting capacity on bempa_AB to 900000 at time 10
 			if (bennyworld.get_time() % 30 == 0)
