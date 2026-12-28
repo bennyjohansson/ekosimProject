@@ -9,14 +9,14 @@ LDFLAGS = -lsqlite3 $(if $(LIBPQ_LIBDIR),-L$(LIBPQ_LIBDIR),-L/usr/local/lib/post
 
 # Debug build flags (uncomment for debugging)
 # CXXFLAGS = -std=c++20 -Wall -Wextra -g -O0 -DDEBUG
-OBJECTS_O = world.o city.o consumer.o city_list.o consumer_list.o functions.o company.o company_list.o element_city.o element_company.o element_consumer.o market.o clock.o bank.o SQLfunctions.o PostgreSQLManager.o #init_company.o 
+OBJECTS_O = world.o city.o consumer.o city_list.o consumer_list.o functions.o company.o company_list.o element_city.o element_company.o element_consumer.o market.o clock.o bank.o SQLfunctions.o PostgreSQLManager.o idle.o #init_company.o 
 #OBJECTS_CC = city.o consumer.o consumer_list.o functions.o company.o company_list.o element_company.o element_consumer.o market.o clock.o bank.o init_company.o SQLfunctions.o
 
 main : main.cc $(OBJECTS_O)
 	$(CCC) $(CXXFLAGS) main.cc $(OBJECTS_O) $(LDFLAGS) -o main		
 
 .PHONY: stability-tests
-stability-tests: test_stability_lifecycle test_stability_investment test_stability_postgres
+stability-tests: test_stability_lifecycle test_stability_investment test_stability_postgres test_stability_idle
 
 test_stability_%: tests/stability_%.cc $(OBJECTS_O)
 	$(CCC) $(CXXFLAGS) -I. $< $(OBJECTS_O) $(LDFLAGS) -o $@
@@ -68,6 +68,8 @@ bank.o : bank.cc
 	
 SQLfunctions.o : SQLfunctions.cc
 	$(CCC) $(CXXFLAGS) -c SQLfunctions.cc
+idle.o : idle.cc
+	$(CCC) $(CXXFLAGS) -c idle.cc
 PostgreSQLManager.o : PostgreSQLManager.cc
 	$(CCC) $(CXXFLAGS) -c PostgreSQLManager.cc
 # St�da arbetsmappen 
